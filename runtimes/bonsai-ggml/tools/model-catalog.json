@@ -1,0 +1,13 @@
+{
+  "2B": {
+    "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+    "revision": "683f7be2629342a50987627b40881e54761a2430",
+    "file": "Ternary-Bonsai-2-2B-PQ2_0.gguf",
+    "sha256": "d5f01a4ecaf49239653308ee732ad1a0c5f802c0ddb997549fc7b694c8b45928",
+    "size": 517312992,
+    "vmem_mib": 1024,
+    "startup_timeout": 90,
+    "batch": 128,
+    "tuning_flags": 2129887222
+  }
+}
