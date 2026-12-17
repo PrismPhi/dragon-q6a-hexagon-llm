@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0
+#include "AEEStdDef.idl"
+#include "remote.idl"
+
+interface lfm_htp : remote_handle64 {
+    AEEResult configure(in sequence<uint8> weights, in uint32 context, in uint32 batch, in uint32 flags);
+    AEEResult map_weights(in long fd, in uint32 file_offset, in uint32 bytes);
+    AEEResult run(in sequence<uint32> tokens, in uint32 logits, rout sequence<uint32> stats);
+    AEEResult reset();
+    AEEResult snapshot(rout sequence<float> hidden, rout sequence<float> layers, rout sequence<float> logits);
+    AEEResult matmul(in uint32 tensor_id, in sequence<float> input, rout sequence<float> output, in uint32 tokens, in uint32 mode, rout sequence<uint32> stats);
+    AEEResult info(rout sequence<uint32> stats);
+    AEEResult tune(in uint32 flags);
+    AEEResult generate(in uint32 first_token, in uint32 limit, rout sequence<uint32> tokens, rout sequence<uint32> stats);
+    AEEResult backend_options(in uint32 flags);
+    AEEResult prefill_begin(in sequence<uint32> tokens, in uint32 logits, rout sequence<uint32> stats);
+    AEEResult prefill_next(rout sequence<uint32> progress, rout sequence<uint32> stats);
+    AEEResult prefill_score(in uint32 token_offset, rout sequence<float> logits, rout sequence<uint32> stats);
+    AEEResult decode_mailbox(inrout sequence<uint8> memory);
+    AEEResult mark_compact_q4(in sequence<uint32> ids);
+    AEEResult compact_q4_info(rout sequence<uint32> stats);
+    AEEResult mark_compact_q4_normal(in sequence<uint32> ids);
+    AEEResult set_sampler(in float temperature, in uint32 top_k, in float top_p, in float min_p, in uint64 seed);
+};
