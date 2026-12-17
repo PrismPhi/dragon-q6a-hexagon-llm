@@ -1,0 +1,60 @@
+Artifact-to-Upstream Provenance Map for dragon-q6a-hexagon-llm
+===============================================================
+
+1. Upstream LLVM / Clang / LLD 24 (Build Toolchain & Compiler Builtins)
+   - Upstream URL:     https://github.com/llvm/llvm-project/commit/ef670423bcbb
+   - APT Distribution: https://apt.llvm.org/noble/ (GPG: 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421)
+   - Reference Commit: ef670423bcbb
+   - License:          Apache-2.0 WITH LLVM-exception (see THIRD_PARTY_LICENSES/LLVM.txt)
+   - Repository Files:
+     * platform/toolchain/llvm-lock.json (SHA-256 lock metadata for reference amd64 snapshot)
+     * platform/toolchain/fetch-llvm.py (downloads & verifies LLVM 24; compiler binaries are NOT redistributed in-repo)
+     * Compiler-supplied freestanding headers (<hexagon_protos.h>, <hvx_hexagon_protos.h>, <hexagon_types.h>, <std*.h>) used at DSP compile time via -isystem
+
+2. Qualcomm Open-Source FastRPC v1.0.8
+   - Upstream URL:     https://github.com/qualcomm/fastrpc
+   - Tag / Commit:     v1.0.8 / d247519650fe5cb16de6c78edaa95bcc4be25073
+   - License:          BSD-3-Clause (see THIRD_PARTY_LICENSES/FastRPC-BSD-3-Clause.txt)
+   - Repository Files:
+     * platform/cdsp-abi/include/AEEStdDef.h
+     * platform/cdsp-abi/include/AEEStdErr.h
+     * platform/cdsp-abi/include/HAP_debug.h
+     * platform/cdsp-abi/include/HAP_farf.h
+     * platform/cdsp-abi/include/dspqueue.h
+     * platform/cdsp-abi/include/remote.h
+     * platform/cdsp-abi/include/rpcmem.h
+     * prebuilt/linux-aarch64/common/libcdsprpc.so (compiled for linux-aarch64 from commit d247519650fe5cb16de6c78edaa95bcc4be25073)
+
+3. Qualcomm Open-Source QAIC IDL Compiler (Generated RPC Stubs & Skeletons)
+   - Upstream URL:     https://github.com/qualcomm/QAIC
+   - Commit:           a66a0019fb488abae955bbc9b3a9de3dc15962d0
+   - License:          BSD-3-Clause-Clear (no patent license granted by Qualcomm Technologies, Inc.; see THIRD_PARTY_LICENSES/QAIC.txt)
+   - Repository Files (generated from ggml-hexagon htp_iface.idl using QAIC a66a001):
+     * runtimes/bonsai-ggml/rpc/htp_iface.h
+     * runtimes/bonsai-ggml/rpc/htp_iface_skel.c
+     * runtimes/bonsai-ggml/rpc/htp_iface_stub.c
+   - Note: platform/smoke-test/dsp_smoke_{host,skel}.c and runtimes/q6-native/rpc/lfm_htp_{h,skel.c,stub.c} are original clean-room Apache-2.0 FastRPC marshaling implementations rather than QAIC-generated files.
+
+4. PrismML llama.cpp Fork (Ternary Bonsai 2 Host Server & ggml-hexagon Base)
+   - Upstream URL:     https://github.com/PrismML-Eng/llama.cpp/tree/0082ac24a89ae62132041b40e2c0170e278a98f4
+   - Commit:           0082ac24a89ae62132041b40e2c0170e278a98f4
+   - License:          MIT + upstream third-party notices including IJG JPEG notice (see THIRD_PARTY_LICENSES/llama.cpp.txt and NOTICE)
+   - Repository Files:
+     * runtimes/bonsai-ggml/patches/01-prism-v68-bonsai.patch (diff against commit 0082ac24)
+     * runtimes/bonsai-ggml/patches/02-sdkfree-llvm-htp.patch (diff against commit 0082ac24)
+     * prebuilt/linux-aarch64/bonsai-ggml/llama-server
+     * prebuilt/linux-aarch64/bonsai-ggml/libllama-server-impl.so
+     * prebuilt/linux-aarch64/bonsai-ggml/libllama.so.0
+     * prebuilt/linux-aarch64/bonsai-ggml/libllama-common.so.0
+     * prebuilt/linux-aarch64/bonsai-ggml/libmtmd.so.0
+     * prebuilt/linux-aarch64/bonsai-ggml/libggml.so.0
+     * prebuilt/linux-aarch64/bonsai-ggml/libggml-base.so.0
+     * prebuilt/linux-aarch64/bonsai-ggml/libggml-cpu.so
+     * prebuilt/linux-aarch64/bonsai-ggml/libggml-hexagon-v68.so (patched ggml-hexagon host backend + QAIC stub)
+     * prebuilt/linux-aarch64/bonsai-ggml/libggml-htp-v68.so (patched ggml-hexagon HTP dispatcher + original Apache-2.0 ternary/GDN/FA kernels + QAIC skeleton)
+
+5. Original Project Contributions (Copyright 2026 PrismPhi — Apache-2.0)
+   - Clean-room cDSP firmware ABI headers & linker script: platform/cdsp-abi/{cdsp-skel.ld, libc/*, include/HAP_{mem,perf,power,vtcm_mgr}.h, include/qurt*.h}
+   - Build-time Hexagon v68 integer HMX header generator: platform/hmx-codegen/*
+   - Standalone LFM3-1.7B Hexagon v68 runtime & prebuilt binaries: runtimes/q6-native/{dsp,include,src,scripts,tools}/* and prebuilt/linux-aarch64/q6-native/{lfm-run,libq6-pack.so,liblfm_htp_skel.so}
+   - Custom 1.75-bpw ternary, GDN, and HMX FlashAttention kernels & tooling: runtimes/bonsai-ggml/{dsp,include,scripts,tools}/*

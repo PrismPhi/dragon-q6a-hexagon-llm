@@ -1,0 +1,74 @@
+{
+  "upstream_commit": "ef670423bcbb",
+  "apt_site": "https://apt.llvm.org/noble/",
+  "apt_branch": "dists/llvm-toolchain-noble/",
+  "gpg_fingerprint": "6084F3CF814B57C1CF12EFD515CF4D18AF4F7421",
+  "clang_version": "Ubuntu clang version 24.0.0 (++20261207081946+ef670423bcbb-1~exp1~20261207082128.1978)",
+  "debs": {
+    "clang-24.deb": {
+      "size": 187262,
+      "sha256": "7ca102053faee33a7e9521257508f4963f3787736838510e67d6e858d1f8097b"
+    },
+    "libclang-common-24-dev.deb": {
+      "size": 847122,
+      "sha256": "42bdb8ab8302d231f5b0672d3723c56e2a482fd490f625d4961b1f644a02a9af"
+    },
+    "libclang-cpp24.deb": {
+      "size": 19069446,
+      "sha256": "be0cac73febdaf08b24b06b9072b40e908ff8b92b380fbfd5b6cd371775c99a0"
+    },
+    "libclang1-24.deb": {
+      "size": 9360862,
+      "sha256": "811427039732621bcd7acca6df08cd386096edd8d4b7e5611c277fabf05c92c1"
+    },
+    "libllvm24.deb": {
+      "size": 35489912,
+      "sha256": "d3ce5f2393be33ccb2ec9ecaeb9ba855bfe1357e8da6ace2270a0c5e50a5bb07"
+    },
+    "lld-24.deb": {
+      "size": 1666914,
+      "sha256": "5ff81abcc491d9b9910566a153963a0e1fbcfbe2eb70a9c8f02c45af2ef64060"
+    },
+    "llvm-24.deb": {
+      "size": 21998612,
+      "sha256": "5af29388bd45b3944204a220f368af170b22499f4db97a7a522d8ca8fabe77ea"
+    }
+  },
+  "tools": {
+    "clang": {
+      "rel_path": "tree/usr/lib/llvm-24/bin/clang",
+      "size": 136072,
+      "sha256": "db9491ea65b141f8837a3c548f2d4acac5e15b621f1c187a537eeadd3296681a"
+    },
+    "llvm-mc": {
+      "rel_path": "tree/usr/lib/llvm-24/bin/llvm-mc",
+      "size": 91944,
+      "sha256": "7a0730537f8433d7a4a2b6e60cda62754693fee6682bd9f3fcf5492660c0875c"
+    },
+    "ld.lld": {
+      "rel_path": "tree/usr/lib/llvm-24/bin/ld.lld",
+      "size": 5794352,
+      "sha256": "892bb7c4f712dbe592090f1efcdbcdb9ba0608505e264394150117cd7c5e4891"
+    },
+    "llvm-objdump": {
+      "rel_path": "tree/usr/lib/llvm-24/bin/llvm-objdump",
+      "size": 918520,
+      "sha256": "9c130c94a80c65568763e371402673a47dee6950f3c9c10cbce37e9ba35ae609"
+    },
+    "llvm-objcopy": {
+      "rel_path": "tree/usr/lib/llvm-24/bin/llvm-objcopy",
+      "size": 175712,
+      "sha256": "d87847bee16b292d510ca54dd7e27ddce4c0660579126cf933b26511d3ea02f5"
+    },
+    "llvm-readelf": {
+      "rel_path": "tree/usr/lib/llvm-24/bin/llvm-readelf",
+      "size": 1971456,
+      "sha256": "f74c1ad04fd88a57b70e27a70e2ed88d23f0ca616555788dee5c217bb367bdd4"
+    },
+    "llvm-nm": {
+      "rel_path": "tree/usr/lib/llvm-24/bin/llvm-nm",
+      "size": 136264,
+      "sha256": "3a175429d25f689b15562270e60f8cb53d86bc99efbce54b6350bea399398541"
+    }
+  }
+}

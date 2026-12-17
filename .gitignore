@@ -1,0 +1,33 @@
+# Model weights and generated runtime caches
+models/*.gguf
+models/*.bin
+models/*.part
+models/*.lock
+models/.q6-native-session.lock
+models/cache/
+**/*.gguf
+**/*.bin
+**/*.part
+**/*.f32
+
+# SONAME symlinks materialized locally by ./setup.sh
+prebuilt/linux-aarch64/common/libcdsprpc.so.1
+prebuilt/linux-aarch64/bonsai-ggml/libggml-base.so
+prebuilt/linux-aarch64/bonsai-ggml/libggml.so
+prebuilt/linux-aarch64/bonsai-ggml/libllama.so
+prebuilt/linux-aarch64/bonsai-ggml/libllama-common.so
+prebuilt/linux-aarch64/bonsai-ggml/libmtmd.so
+
+# Local virtual environments and Python bytecode
+.venv/
+__pycache__/
+**/*.pyc
+
+# Build scratch and temporary directories
+build/
+**/build/
+work/
+**/work/
+logs/
+**/logs/
+.env

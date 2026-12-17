@@ -1,0 +1,10 @@
+Hugging Face Tokenizers & Jinja2 (Host Python Environment)
+
+This repository does not bundle Hugging Face `tokenizers` or `Jinja2` source
+or binary wheels. When `./setup.sh` is executed on the target board, those
+packages are installed from PyPI into a local `.venv` virtual environment:
+
+- `tokenizers` (https://github.com/huggingface/tokenizers): Apache License 2.0
+  Copyright 2019-present, the HuggingFace Inc. team.
+- `Jinja2` (https://github.com/pallets/jinja): BSD-3-Clause License
+  Copyright 2007 Pallets.

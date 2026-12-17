@@ -1,0 +1,62 @@
+Upstream attributions for the Prism/llama.cpp build
+
+Prism revision: 0082ac24a89ae62132041b40e2c0170e278a98f4
+https://github.com/PrismML-Eng/llama.cpp/tree/0082ac24a89ae62132041b40e2c0170e278a98f4
+
+Unicode character data in build/bin/libllama.so.0
+The category ranges, simple lowercase mappings and simple uppercase mappings in src/unicode-data.cpp match UnicodeData.txt for UCD 15.1.0. Unicode/ contains the original UCD 15.1.0 ReadMe, the current official Unicode data license and the 1991–2023 data copyright and permission notice reproduced from Unicode's ICU 73 release.
+https://github.com/PrismML-Eng/llama.cpp/blob/0082ac24a89ae62132041b40e2c0170e278a98f4/scripts/gen-unicode-data.py
+https://www.unicode.org/Public/15.1.0/ucd/ReadMe.txt
+https://www.unicode.org/Public/15.1.0/ucd/UnicodeData.txt
+https://www.unicode.org/license.txt
+https://github.com/unicode-org/icu/blob/release-73-2/icu4c/LICENSE
+
+Image resampling in build/bin/libmtmd.so.0
+tools/mtmd/mtmd-image.cpp identifies Pillow's Resample.c as the source of its separable resampler. Pillow/LICENSE includes the PIL, Secret Labs AB, Fredrik Lundh, Jeffrey 'Alex' Clark and contributors' notices, permissions and disclaimer.
+https://github.com/PrismML-Eng/llama.cpp/blob/0082ac24a89ae62132041b40e2c0170e278a98f4/tools/mtmd/mtmd-image.cpp
+https://github.com/python-pillow/Pillow/blob/392ee6f0d19a4adb766a63e9a99f3c28193b8d31/LICENSE
+
+Arm vector exponentiation in build/bin/libggml-cpu.so
+The AArch64 NEON implementation in ggml/src/ggml-cpu/vec.h identifies Arm's optimized routine as its source. Arm/LICENSE and Arm/expf-source-notice.txt are from the v23.01 release of Arm's upstream project. Its vector expf uses the same polynomial coefficients and gives the same maximum error.
+https://github.com/PrismML-Eng/llama.cpp/blob/0082ac24a89ae62132041b40e2c0170e278a98f4/ggml/src/ggml-cpu/vec.h
+https://github.com/ARM-software/optimized-routines/blob/56e3bf05c19c4e28e1f5edd9093c712f16c5c32a/math/v_expf.c
+https://github.com/ARM-software/optimized-routines/blob/56e3bf05c19c4e28e1f5edd9093c712f16c5c32a/LICENSE
+
+BPE vocabulary in build/bin/libllama.so.0
+src/llama-vocab.cpp identifies cmp-nct/ggllm.cpp as the source for its BPE tokenizer. ggllm.cpp/LICENSE preserves the MIT notice for cmp-nct and Georgi Gerganov.
+https://github.com/PrismML-Eng/llama.cpp/blob/0082ac24a89ae62132041b40e2c0170e278a98f4/src/llama-vocab.cpp
+https://github.com/cmp-nct/ggllm.cpp/blob/0dc65eb735f90f82143ead9dedb66e73fa25d114/LICENSE
+
+DRY sampler in build/bin/libllama.so.0
+The KoboldCpp implementation is by pi6am. The author expressly permitted its incorporation in llama.cpp under MIT in the upstream review. See the ggml MIT text in LICENSE in this directory.
+https://github.com/ggml-org/llama.cpp/pull/9702#discussion_r1805786189
+https://github.com/PrismML-Eng/llama.cpp/blob/0082ac24a89ae62132041b40e2c0170e278a98f4/src/llama-sampler.cpp
+
+SHA-1 implementation
+Steve Reid identifies the SHA-1 implementation as public domain in the upstream source.
+https://github.com/PrismML-Eng/llama.cpp/blob/0082ac24a89ae62132041b40e2c0170e278a98f4/vendor/hash/sha1/sha1.c
+
+JPEG inverse transform in build/bin/libmtmd.so.0
+This software is based in part on the work of the Independent JPEG Group.
+Prism's stb_image.h identifies IJG's slow integer jidctint as the origin of its inverse DCT. The shipped library contains stbi__idct_block. IJG/README-v6b.txt reproduces the original IJG distribution's copyright, terms and disclaimer. Version 6b is a documented historical reference for this transform.
+https://github.com/PrismML-Eng/llama.cpp/blob/0082ac24a89ae62132041b40e2c0170e278a98f4/vendor/stb/stb_image.h
+https://www.ijg.org/files/jpegsrc.v6b.tar.gz
+
+Range-v3 utilities used by nlohmann/json
+The vendored JSON header identifies range-v3 as the source of its priority_tag and static_const templates. Copyright Eric Niebler 2013-present. See range-v3/BSL-1.0.txt. The same JSON header credits Xiang Fan for is_complete_type and records permission to use it in the library.
+https://github.com/PrismML-Eng/llama.cpp/blob/0082ac24a89ae62132041b40e2c0170e278a98f4/vendor/nlohmann/json.hpp
+https://github.com/ericniebler/range-v3/blob/0.12.0/include/range/v3/utility/static_const.hpp
+https://www.boost.org/LICENSE_1_0.txt
+
+Abseil's integer sequence fallback in the separately fetched nlohmann/json header
+The vendored header credits the Abseil Authors (2018); the referenced utility.h credits the Abseil Authors (2017) under Apache-2.0. The released C++17 build selects the C++ standard library implementation. Its preprocessed JSON compilation unit excludes the C++11 Abseil fallback. The Apache-2.0 text is in the root LICENSE.
+https://github.com/abseil/abseil-cpp/blob/10cb35e459f5ecca5b2ff107635da0bfa41011b4/absl/utility/utility.h
+
+QCS6490 v68 HMX implementation
+The v68 backend uses the Bonsai integer HMX kernels and the existing non-HMX fallback for generic operations. The generic FP16 HMX helper traced to htp-ops-lib and the two headers that instantiate it are excluded at compilation. Upstream Prism retains these files for other configurations in its separately fetched repository.
+https://github.com/PrismML-Eng/llama.cpp/blob/0082ac24a89ae62132041b40e2c0170e278a98f4/ggml/src/ggml-hexagon/htp/hmx-utils.h
+
+SDK-free upstream LLVM 24 DSP build
+All shipped Hexagon v68 DSP shared libraries are compiled strictly with upstream LLVM/Clang 24 (-nostdinc) and the clean-room cDSP ABI declarations in platform/cdsp-abi/, with zero Qualcomm Hexagon SDK or Hexagon Tools headers, libraries, or inline helper functions.
+https://www.qualcomm.com/agreements/product-license
+

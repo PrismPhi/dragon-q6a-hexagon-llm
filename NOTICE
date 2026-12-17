@@ -1,0 +1,53 @@
+dragon-q6a-hexagon-llm
+Copyright 2026 PrismPhi
+
+Original project contributions — including the q6-native C inference runtime,
+custom Hexagon v68 HVX and integer HMX kernels, clean-room cDSP ABI declarations
+(platform/cdsp-abi), build-time HMX instruction generator (platform/hmx-codegen),
+and CLI/build tooling — are licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+Third-Party Components and License Boundaries:
+
+1. FastRPC IDL Stubs and Skeletons (BSD-3-Clause-Clear)
+   The generated RPC stub/skeleton files under runtimes/bonsai-ggml/rpc/
+   (htp_iface_skel.c, htp_iface_stub.c, and htp_iface.h) were produced with
+   open-source Qualcomm QAIC (commit a66a0019fb488abae955bbc9b3a9de3dc15962d0)
+   and remain governed by the BSD-3-Clause-Clear license (see
+   THIRD_PARTY_LICENSES/QAIC.txt and THIRD_PARTY_LICENSES/QAIC-NOTICE.txt),
+   under which no express or implied patent licenses are granted by Qualcomm
+   Technologies, Inc. The Apache-2.0 patent grant applies only to original
+   project contributions (including the clean-room RPC marshaling under
+   runtimes/q6-native/rpc/ and platform/smoke-test/).
+
+2. Linux User-Space FastRPC (BSD-3-Clause)
+   Public FastRPC interface headers (AEEStdDef.h, AEEStdErr.h, dspqueue.h,
+   HAP_debug.h, HAP_farf.h, remote.h, rpcmem.h) and prebuilt/linux-aarch64/common/libcdsprpc.so
+   are derived from qualcomm/fastrpc v1.0.8 (commit d247519650fe5cb16de6c78edaa95bcc4be25073).
+   See THIRD_PARTY_LICENSES/FastRPC-*.txt.
+
+3. PrismML llama.cpp and Upstream Components (MIT and Permissive Notices)
+   The bonsai-ggml integration patches and prebuilt binaries under
+   prebuilt/linux-aarch64/bonsai-ggml/ are based on PrismML-Eng/llama.cpp
+   (commit 0082ac24a89ae62132041b40e2c0170e278a98f4). Preserve all upstream
+   copyright notices and licenses in THIRD_PARTY_LICENSES/Prism/.
+   This software is based in part on the work of the Independent JPEG Group
+   (see THIRD_PARTY_LICENSES/Prism/IJG/README-v6b.txt and
+   THIRD_PARTY_LICENSES/Prism/additional-origins.txt).
+
+4. LLVM Hexagon Builtin Headers (Apache-2.0 WITH LLVM-exception)
+   DSP builds compile against upstream LLVM 24 resource headers. See
+   THIRD_PARTY_LICENSES/LLVM.txt.
+
+5. Model Checkpoints (Not Bundled)
+   No model weights or proprietary tokenizer files are distributed in this
+   repository. Checkpoints downloaded separately by users remain subject to
+   their respective upstream model licenses (e.g., Liquid AI LFM Open License v1.0
+   for LFM3-1.7B-GGUF; PrismML model license terms for Ternary-Bonsai-2-2B-gguf).
+
+Trademarks and Non-Affiliation:
+Qualcomm, Hexagon, Snapdragon, Dragonwing, and FastRPC are trademarks or
+registered trademarks of Qualcomm Incorporated. Radxa is a trademark of Radxa
+Computer Co., Ltd. Liquid AI and PrismML are trademarks of their respective
+owners. This is an independent open-source project and is not affiliated with,
+sponsored by, or endorsed by any of these entities.

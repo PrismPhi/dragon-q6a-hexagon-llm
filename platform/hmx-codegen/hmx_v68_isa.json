@@ -1,0 +1,53 @@
+{
+  "isa": "hexagon-v68-hmx-int",
+  "pinned_registers": {
+    "rs_addr": 12,
+    "rs_weight": 13,
+    "rt": 14,
+    "rt_zero": 13
+  },
+  "instructions": {
+    "mxclracc": {
+      "words": [
+        { "base": "0xa6e0c011", "rs_shift": null, "rt_shift": null }
+      ]
+    },
+    "mxmem2_bias": {
+      "words": [
+        { "base": "0x9200c3fe", "rs_shift": 16, "rt_shift": null }
+      ]
+    },
+    "pair_ub_b": {
+      "words": [
+        { "base": "0x920040ec", "rs_shift": 16, "rt_shift": 8, "rs_role": "a", "rt_role": "lim" },
+        { "base": "0x9200e0e0", "rs_shift": 16, "rt_shift": 8, "rs_role": "w", "rt_role": "lim" }
+      ]
+    },
+    "deep_pair_ub_b": {
+      "words": [
+        { "base": "0x920040e0", "rs_shift": 16, "rt_shift": 8, "rs_role": "a", "rt_role": "lim" },
+        { "base": "0x9200e0e0", "rs_shift": 16, "rt_shift": 8, "rs_role": "w", "rt_role": "lim" }
+      ]
+    },
+    "mxaccshl": {
+      "words": [
+        { "base": "0xa6e0c017", "rs_shift": null, "rt_shift": null }
+      ]
+    },
+    "mxcvta_uh": {
+      "words": [
+        { "base": "0xa6e0e00b", "rs_shift": 16, "rt_shift": 8 }
+      ]
+    },
+    "mxcvta_uh_r": {
+      "words": [
+        { "base": "0xa6e0e00f", "rs_shift": 16, "rt_shift": 8 }
+      ]
+    },
+    "mxcvtr_ub_r": {
+      "words": [
+        { "base": "0xa6e0c00e", "rs_shift": 16, "rt_shift": 8 }
+      ]
+    }
+  }
+}
