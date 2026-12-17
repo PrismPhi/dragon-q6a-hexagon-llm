@@ -1,0 +1,78 @@
+{
+  "version": "0.1.0",
+  "target_board": "Radxa Dragon Q6A (Qualcomm QCS6490 / Hexagon v68 / Ubuntu 24.04 ARM64)",
+  "dsp_toolchain": "Upstream LLVM/Clang 24 (commit ef670423bcbb, -nostdinc, zero Hexagon SDK inputs)",
+  "host_toolchain": "Ubuntu 24.04 GCC/G++ 13.3.0 (aarch64-linux-gnu)",
+  "binaries": {
+    "bonsai-ggml/libggml-base.so.0": {
+      "arch": "linux-aarch64",
+      "size": 793272,
+      "sha256": "b1aaecc9aaa3498acc7b700c2d5d6682d00ac1f58e6ddb5651c39e9656d1555c"
+    },
+    "bonsai-ggml/libggml-cpu.so": {
+      "arch": "linux-aarch64",
+      "size": 923672,
+      "sha256": "7d742c9cff5e2ee1686535c110eb120c7789aa9a8f7f8067c769816e767b75bf"
+    },
+    "bonsai-ggml/libggml-hexagon-v68.so": {
+      "arch": "linux-aarch64",
+      "size": 399168,
+      "sha256": "3f26dfc6fc29f96b7d9d3e422a48aebde79ba2dc06086990205f072af9cca7c8"
+    },
+    "bonsai-ggml/libggml-htp-v68.so": {
+      "arch": "hexagon-v68-cdsp",
+      "size": 776664,
+      "sha256": "aa86ef22a9cbe845ec54ee8989bc9cb2dae22c5ee2b01e90a1feb73e8f0b48f3"
+    },
+    "bonsai-ggml/libggml.so.0": {
+      "arch": "linux-aarch64",
+      "size": 68120,
+      "sha256": "d07591a0c70e1afe013832d7d9850304870f29b4e127428f53e914fd4e91c38e"
+    },
+    "bonsai-ggml/libllama-common.so.0": {
+      "arch": "linux-aarch64",
+      "size": 4020552,
+      "sha256": "135ffd68ae2b216c78f8405403486909475a0e06ed76757fc6a60b5566b31a5b"
+    },
+    "bonsai-ggml/libllama-server-impl.so": {
+      "arch": "linux-aarch64",
+      "size": 5719944,
+      "sha256": "002767079ba4121079010de4c7789547d461fd96463a77c38ce6ae7ce0db91c9"
+    },
+    "bonsai-ggml/libllama.so.0": {
+      "arch": "linux-aarch64",
+      "size": 3824008,
+      "sha256": "03e32eaabc17e87bab83a46472ee53fe30daa3fa08a66bb645a68117c9390aca"
+    },
+    "bonsai-ggml/libmtmd.so.0": {
+      "arch": "linux-aarch64",
+      "size": 1580920,
+      "sha256": "3929a95f69a4171c2bc48bc151769b8c857f9046e55c22544bad5290911db61b"
+    },
+    "bonsai-ggml/llama-server": {
+      "arch": "linux-aarch64",
+      "size": 67624,
+      "sha256": "28aa6560692768d834affa0bb36638642e1f43bef54b4d78759c4575f0c546f9"
+    },
+    "common/libcdsprpc.so": {
+      "arch": "linux-aarch64",
+      "size": 469240,
+      "sha256": "be85f44e52019d5d4d820fd8e1bf1192c15387dcac876c6cdb66c9c74f88d22f"
+    },
+    "q6-native/lfm-run": {
+      "arch": "linux-aarch64",
+      "size": 133208,
+      "sha256": "3d42658e6a2eb85dd6fd4aad0a128845062d001ec71c05ee6c8dc930a69b4d1f"
+    },
+    "q6-native/liblfm_htp_skel.so": {
+      "arch": "hexagon-v68-cdsp",
+      "size": 345196,
+      "sha256": "e4dda86f00a72216fd74d40cdcc7d383b74fceafdf886b844aff879a2bd22329"
+    },
+    "q6-native/libq6-pack.so": {
+      "arch": "linux-aarch64",
+      "size": 67384,
+      "sha256": "26a4aa2aa2be39a4e538866e2e83c2e9a2d06b5242a715aa4180480fa7ef19d6"
+    }
+  }
+}
