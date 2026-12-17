@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+set -euo pipefail
+
+SELF_PATH="$(readlink -f -- "${BASH_SOURCE[0]}")"
+REPO_ROOT="$(cd "$(dirname -- "$SELF_PATH")" && pwd)"
+BON_ROOT="$REPO_ROOT/runtimes/bonsai-ggml"
+export BONSAI_ROOT="$BON_ROOT"
+
+if [[ "${1:-}" == "--stop" ]]; then
+    exec bash "$BON_ROOT/scripts/stop-server.sh"
+fi
+
+if [[ "${1:-}" == "--reset-cdsp" ]]; then
+    bash "$BON_ROOT/scripts/stop-server.sh" || true
+    for r in /sys/class/remoteproc/remoteproc*; do
+        if [[ -r "$r/name" && "$(cat "$r/name")" == "cdsp" ]]; then
+            echo "Restarting Hexagon cDSP firmware ($r)..." >&2
+            sudo sh -c "echo stop > '$r/state' && sleep 0.5 && echo start > '$r/state'"
+            echo "Hexagon cDSP state: $(cat "$r/state")" >&2
+            exit 0
+        fi
+    done
+    echo "Error: Hexagon cDSP remoteproc entry not found under /sys/class/remoteproc/." >&2
+    exit 1
+fi
+
+exec python3 "$BON_ROOT/tools/chat.py" "$@"

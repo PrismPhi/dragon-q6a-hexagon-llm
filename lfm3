@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SELF_PATH="$(readlink -f -- "${BASH_SOURCE[0]}")"
+REPO_ROOT="$(cd "$(dirname -- "$SELF_PATH")" && pwd)"
+Q6_ROOT="$REPO_ROOT/runtimes/q6-native"
+
+if [[ -x "$REPO_ROOT/.venv/bin/python3" ]]; then
+    PYTHON="$REPO_ROOT/.venv/bin/python3"
+else
+    PYTHON="python3"
+fi
+
+if ! "$PYTHON" -c "import tokenizers, jinja2" >/dev/null 2>&1; then
+    echo "Error: Python dependencies (tokenizers, jinja2) not found. Run './setup.sh' first." >&2
+    exit 1
+fi
+
+CACHE_DIR="${LFM_CACHE_DIR:-$REPO_ROOT/models/cache}"
+SOURCE_GGUF="${LFM_GGUF:-$REPO_ROOT/models/LFM3-1.7B-QAD-Q4_0.gguf}"
+CACHE_DIR="$(realpath -m -- "$CACHE_DIR")"
+PACKED_MODEL="$CACHE_DIR/lfm3-qad-q4-tiled.bin"
+export LFM_TOKENIZER_DIR="$CACHE_DIR/lfm3-tokenizer-v1"
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+    exec "$PYTHON" "$Q6_ROOT/tools/chat.py" --help
+fi
+
+if [[ ! -f "$SOURCE_GGUF" ]]; then
+    echo "Error: Official GGUF checkpoint not found at: $SOURCE_GGUF" >&2
+    echo "Download it with: ./setup.sh --fetch lfm3" >&2
+    echo "Or specify an existing file via: LFM_GGUF=/path/to/LFM3-1.7B-QAD-Q4_0.gguf ./lfm3" >&2
+    exit 1
+fi
+
+mkdir -p "$CACHE_DIR"
+(
+    flock -x 9
+    if [[ ! -f "$PACKED_MODEL" || ! -f "$CACHE_DIR/lfm3-verified-v1" ]]; then
+        echo "Packing and verifying lossless tiled weights from GGUF (first-run setup)..." >&2
+        "$PYTHON" "$Q6_ROOT/tools/pack-model.py" "$SOURCE_GGUF" "$PACKED_MODEL"
+        stat -Lc '%d %i %s %y %z' "$PACKED_MODEL" > "$CACHE_DIR/lfm3-verified-v1"
+    elif [[ "$(stat -Lc '%d %i %s %y %z' "$PACKED_MODEL")" != "$(cat "$CACHE_DIR/lfm3-verified-v1")" ]]; then
+        "$PYTHON" "$Q6_ROOT/tools/pack-model.py" "$SOURCE_GGUF" "$PACKED_MODEL"
+        stat -Lc '%d %i %s %y %z' "$PACKED_MODEL" > "$CACHE_DIR/lfm3-verified-v1"
+    fi
+    if [[ ! -d "$LFM_TOKENIZER_DIR" ]]; then
+        TEMP_TOK="$(mktemp -d "$CACHE_DIR/.tokenizer.XXXXXXXX")"
+        trap 'rm -rf -- "$TEMP_TOK"' EXIT
+        "$PYTHON" "$Q6_ROOT/tools/prepare-tokenizer.py" "$SOURCE_GGUF" "$TEMP_TOK"
+        mv -T -- "$TEMP_TOK" "$LFM_TOKENIZER_DIR"
+    fi
+) 9>"$CACHE_DIR/.lfm3-prepare.lock"
+
+if [[ "${1:-}" == "--prepare" ]]; then
+    echo "Model and tokenizer cache ready at: $CACHE_DIR" >&2
+    exit 0
+fi
+
+exec "$PYTHON" "$Q6_ROOT/tools/chat.py" --model "$PACKED_MODEL" "$@"
